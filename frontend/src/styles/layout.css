@@ -1,0 +1,408 @@
+/* Layout Grid */
+.app-layout {
+    display: grid;
+    grid-template-areas:
+        "sidebar navbar"
+        "sidebar main";
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: 64px 1fr;
+    min-height: 100vh;
+}
+
+/* ========== Sidebar - modern redesign ========== */
+.sidebar {
+    grid-area: sidebar;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 1.25rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    width: 260px;
+    height: 100vh;
+    z-index: 10;
+    box-shadow: 4px 0 24px rgb(0 0 0 / 0.06);
+}
+
+.sidebar-logo {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 1.75rem;
+    padding: 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.sidebar-logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-section {
+    margin-bottom: 1rem;
+}
+
+.nav-section-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    padding: 0 1rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    border-left: 3px solid transparent;
+    margin-left: 0.25rem;
+}
+
+.nav-item:hover {
+    background: var(--hover-bg);
+    color: var(--primary-color);
+}
+
+.nav-item.active {
+    background: rgba(99, 102, 241, 0.12);
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+    font-weight: 600;
+}
+
+.nav-item svg {
+    flex-shrink: 0;
+    opacity: 0.9;
+}
+
+.nav-item.active svg {
+    opacity: 1;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.nav-item-logout {
+    width: 100%;
+    color: var(--error-color);
+    border-left-color: transparent !important;
+}
+
+.nav-item-logout:hover {
+    background: rgba(239, 68, 68, 0.08);
+    color: var(--error-color);
+}
+
+/* ========== Top Navbar (aligned + clean) ========== */
+/* Updated snippet for a modern "Floating" look */
+.navbar {
+    grid-area: navbar;
+    background: var(--navbar-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    /* 1. Add the radius */
+    border-radius: 26px;
+
+    /* 2. Apply border to all sides so the corners look sharp */
+    border: 1px solid var(--border-color);
+
+    /* 3. Add a little margin so it doesn't touch the edges */
+    margin: 10px 20px 0 140px;
+
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: sticky;
+    top: 10px;
+    /* Adjusted to match margin-top */
+    z-index: 5;
+    width: calc(100% - 150px);
+    /* Adjusted for new margins */
+    box-shadow: 0 4px 6px rgb(0 0 0 / 0.04);
+    height: 70px;
+}
+
+.navbar-inner {
+    width: 100%;
+    max-width: 1120px;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-left {
+    min-width: 1px;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    padding: 0.35rem 0.35rem 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    background: var(--user-menu-bg);
+    box-shadow: var(--shadow-sm);
+}
+
+.user-menu-welcome {
+    font-size: 0.9rem;
+    /* color: var(--text-secondary); */
+    font-weight: 600;
+}
+
+.user-avatar-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.user-avatar-btn:hover {
+    transform: scale(1.05);
+}
+
+.user-avatar-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: 180px;
+    background: var(--dropdown-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 0.5rem;
+    z-index: 100;
+}
+
+.profile-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.65rem 1rem;
+    border: none;
+    background: none;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: background 0.15s;
+    text-align: left;
+}
+
+.profile-dropdown-item:hover {
+    background: var(--hover-bg);
+}
+
+.profile-dropdown-item-logout {
+    color: var(--error-color);
+}
+
+.profile-dropdown-item-logout:hover {
+    background: rgba(239, 68, 68, 0.08);
+}
+
+/* Main Content */
+.main-content {
+    grid-area: main;
+    padding: 2rem 1.5rem;
+    background-color: var(--bg-color);
+    margin-left: 160px;
+    margin-top: 64px;
+    min-height: calc(100vh - 64px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.main-content-inner {
+    width: 100%;
+    max-width: 1120px;
+    flex: 0 1 1120px;
+    min-width: 0;
+}
+
+/* ========== Menu Button (Mobile) ========== */
+.menu-btn {
+    display: none;
+    /* Hidden on desktop */
+    background: none;
+    border: none;
+    color: var(--text-main);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+}
+
+.menu-btn:hover {
+    background: var(--hover-bg);
+}
+
+/* ========== Sidebar Overlay ========== */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 40;
+    /* Behind sidebar (z-10 -> used to be 10, now sidebar needs to be > 40) */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(2px);
+}
+
+.sidebar-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Sidebar Mobile Header */
+.sidebar-header-mobile {
+    display: none;
+    /* Hidden on desktop */
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding: 0 0.5rem;
+}
+
+.close-sidebar-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "navbar"
+            "main";
+    }
+
+    /* Sidebar transforms into off-canvas menu */
+    .sidebar {
+        /* display: none; -> REMOVED */
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 50;
+        /* Above overlay */
+        background: var(--sidebar-bg);
+        /* Ensure opaque bg */
+        width: 280px;
+        /* Slightly wider for touch targets */
+        box-shadow: 6px 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        display: flex;
+    }
+
+    .desktop-logo {
+        display: none;
+    }
+
+    .sidebar-header-mobile {
+        display: flex;
+    }
+
+    /* Navbar adjustments */
+    .navbar {
+        margin: 0;
+        width: 100%;
+        border-radius: 0;
+        border: none;
+        border-bottom: 1px solid var(--border-color);
+        top: 0;
+    }
+
+    .menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .user-menu-welcome {
+        display: none;
+        /* Hide name on mobile to save space */
+    }
+
+    /* Main Content adjustments */
+    .main-content {
+        margin-left: 0;
+        margin-top: 50px;
+        /* Account for navbar? Navbar is sticky top 0 now */
+        padding: 1rem;
+    }
+
+    .navbar-inner {
+        padding: 0 1rem;
+    }
+}

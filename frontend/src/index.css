@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import './styles/components.css';
+@import './styles/layout.css';
+@import './styles/pages.css';
+
+:root {
+  /* Light Mode (Default) */
+  --primary-color: #6366f1;
+  --primary-hover: #4f46e5;
+  --secondary-color: #ec4899;
+  --accent-color: #8b5cf6;
+
+  --bg-color: #f1f5f9;
+  --bg-secondary: #f8fafc;
+  /* For sidebars/alternating backgrounds */
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --warning-color: #f59e0b;
+
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 14px rgb(0 0 0 / 0.08), 0 2px 6px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 12px 28px rgb(0 0 0 / 0.1), 0 4px 10px rgb(0 0 0 / 0.06);
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  /* New Layout Variables (mapped to existing light values) */
+  --sidebar-bg: #ffffff;
+  --navbar-bg: rgba(255, 255, 255, 0.92);
+  --user-menu-bg: rgba(255, 255, 255, 0.9);
+  --dropdown-bg: #ffffff;
+  --hover-bg: #f1f5f9;
+
+  --table-head-bg: #f8fafc;
+  --summary-bg: #f8fafc;
+  --chat-bg-gradient: linear-gradient(180deg, #fafbfc 0%, #f8fafc 100%);
+  --chat-input-area-bg: #ffffff;
+  --chat-bubble-bot-bg: #ffffff;
+}
+
+[data-theme='dark'] {
+  /* Dark Mode Overrides */
+  --primary-color: #818cf8;
+  /* Slightly lighter for dark mode contrast */
+  --primary-hover: #6366f1;
+  --secondary-color: #f472b6;
+  --accent-color: #a78bfa;
+
+  --bg-color: #0f172a;
+  /* Slate 900 */
+  --bg-secondary: #020617;
+  /* Slate 950 - Darker for contrast */
+  color-scheme: dark;
+  accent-color: var(--primary-color);
+  --card-bg: #1e293b;
+  /* Slate 800 */
+  --text-main: #f1f5f9;
+  /* Slate 100 */
+  --text-secondary: #94a3b8;
+  /* Slate 400 */
+  --border-color: #334155;
+  /* Slate 700 */
+
+  --input-bg: #1e293b;
+  --input-border: #475569;
+
+  /* Layout Overrides */
+  --sidebar-bg: #1e293b;
+  --navbar-bg: rgba(30, 41, 59, 0.92);
+  /* Glassy Slate 800 */
+  --user-menu-bg: rgba(30, 41, 59, 0.9);
+  --dropdown-bg: #1e293b;
+  --hover-bg: #334155;
+  /* Slate 700 */
+
+  --summary-bg: #1e293b;
+  /* Slate 800 - Matching card bg */
+  --header-bg: #0f172a;
+  /* Slate 900 for headers */
+  --item-bg: #1e293b;
+  /* Slate 800 for list items */
+  --chat-bg-gradient: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  --chat-bubble-bot-bg: #334155;
+  /* Ensuring this is set */
+  --chat-input-area-bg: #1e293b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-secondary);
+}
